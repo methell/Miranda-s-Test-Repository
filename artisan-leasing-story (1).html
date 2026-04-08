@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of the Close | Artisan Management Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #c8973a;
+    --teal: #2d6b6b;
+    --slate: #3d4a5c;
+    --rust: #b85c38;
+    --light-teal: #e8f3f3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10vh 8vw 6vh;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(200,151,58,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(45,107,107,0.15) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-illo {
+    position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+    opacity: 0; animation: fadeUp 1.2s ease 0.9s forwards;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: clamp(10px, 1.2vw, 13px);
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 900;
+    line-height: 0.9; letter-spacing: -0.02em; max-width: 12ch;
+    margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: clamp(1rem, 1.6vw, 1.2rem); color: rgba(245,240,232,0.6);
+    max-width: 40ch; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+  .hero-byline {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.15em; color: rgba(245,240,232,0.3);
+    opacity: 0; animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .scroll-cue {
+    position: absolute; bottom: 3rem; right: 8vw;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.2em; color: rgba(245,240,232,0.25);
+    writing-mode: vertical-rl;
+    opacity: 0; animation: fadeUp 1s ease 1.4s forwards;
+  }
+
+  /* ── WAYFINDER TAGS ── */
+  .wayfinder {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 2px; margin-bottom: 1.5rem;
+  }
+  .wf-gold  { background: var(--gold);  color: #fff; }
+  .wf-teal  { background: var(--teal);  color: #fff; }
+  .wf-slate { background: var(--slate); color: #fff; }
+  .wf-rust  { background: var(--rust);  color: #fff; }
+
+  /* ── SECTION BASE ── */
+  section { padding: clamp(5rem, 10vh, 9rem) 8vw; position: relative; overflow: hidden; }
+  section.alt     { background: var(--cream); }
+  section.dark    { background: var(--ink); color: var(--paper); }
+  section.teal-bg { background: var(--teal); color: var(--paper); }
+
+  /* ── CHAPTER HEADINGS ── */
+  .chapter-label {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .teal-bg .chapter-label { color: rgba(245,240,232,0.6); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4.5rem); font-weight: 700;
+    line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1.5rem;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+  .teal-bg h2 { color: var(--paper); }
+
+  .lead {
+    font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 52ch;
+    line-height: 1.8; margin-bottom: 3rem; color: rgba(26,20,16,0.7);
+  }
+  .dark  .lead { color: rgba(245,240,232,0.65); }
+  .teal-bg .lead { color: rgba(245,240,232,0.8); }
+
+  /* ── CHAPTER ILLO ROW ── */
+  .chapter-illo { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+  .chapter-illo svg { flex-shrink: 0; }
+
+  /* ── STEP CARDS ── */
+  .steps { display: grid; gap: 1.5px; margin-top: 2rem; }
+  .step {
+    display: grid; grid-template-columns: 56px 1fr;
+    background: var(--ink); overflow: hidden; transition: transform 0.2s ease;
+  }
+  .step:hover { transform: translateX(4px); }
+  .step-num {
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.8rem;
+    font-weight: 900; font-style: italic; color: var(--gold);
+    background: var(--ink); padding: 1.5rem 0;
+  }
+  .step-body { padding: 1.5rem 2rem; border-left: 1px solid rgba(245,240,232,0.08); }
+  .step-title {
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .step-detail { font-size: 0.92rem; color: rgba(245,240,232,0.75); line-height: 1.7; }
+  .step-quote {
+    display: block; margin-top: 0.5rem; font-style: italic;
+    color: rgba(245,240,232,0.45); font-size: 0.88rem;
+    border-left: 2px solid var(--gold); padding-left: 0.75rem;
+  }
+  .steps.light .step { background: var(--paper); border: 1px solid rgba(26,20,16,0.08); }
+  .steps.light .step-num { background: var(--paper); color: var(--teal); }
+  .steps.light .step-body { border-left: 1px solid rgba(26,20,16,0.06); }
+  .steps.light .step-title { color: var(--teal); }
+  .steps.light .step-detail { color: rgba(26,20,16,0.7); }
+  .steps.light .step-quote { color: rgba(26,20,16,0.4); border-color: var(--teal); }
+
+  /* ── STAT BLOCKS ── */
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px; margin: 3rem 0;
+  }
+  .stat-block {
+    padding: 2rem 1.5rem; background: rgba(245,240,232,0.06);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .stat-block::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold);
+  }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+    color: var(--gold); line-height: 1; margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,240,232,0.5); line-height: 1.4;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; margin-top: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 44px 1fr; gap: 1.5rem;
+    margin-bottom: 2rem; padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(26,20,16,0.08);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-dot {
+    width: 40px; height: 40px; background: var(--teal);
+    color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .timeline-content strong { display: block; font-weight: 500; font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--teal); }
+  .timeline-content p { font-size: 0.9rem; color: rgba(26,20,16,0.65); line-height: 1.6; }
+
+  /* ── PULL QUOTES ── */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    font-weight: 400; font-style: italic; line-height: 1.3;
+    max-width: 24ch; margin: 3rem 0;
+    padding-left: 2rem; border-left: 3px solid var(--gold); color: var(--teal);
+  }
+  .dark .pull-quote { color: var(--gold); border-color: rgba(200,151,58,0.4); }
+
+  /* ── BADGE ROW ── */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; }
+  .badge {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.25rem 2rem; border: 1px solid; min-width: 140px; text-align: center;
+  }
+  .badge-gold { border-color: var(--gold); color: var(--gold); }
+  .badge-teal { border-color: var(--teal); color: var(--teal); }
+  .badge-rust { border-color: var(--rust); color: var(--rust); }
+  .badge-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; line-height: 1; }
+  .badge-desc { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 0.35rem; opacity: 0.7; }
+
+  /* ── RULE GRID ── */
+  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; margin-top: 2rem; }
+  .rule-card { background: var(--light-teal); padding: 1.75rem; position: relative; }
+  .rule-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--teal); }
+  .rule-card h4 { font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 0.75rem; }
+  .rule-card ul { list-style: none; font-size: 0.88rem; color: rgba(26,20,16,0.7); line-height: 1.8; }
+  .rule-card ul li::before { content: '→ '; color: var(--teal); font-weight: 500; }
+
+  /* ── CLOSING ── */
+  .closing { background: var(--ink); color: var(--paper); padding: 10vh 8vw; text-align: center; position: relative; overflow: hidden; }
+  .closing-large { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; margin: 2rem 0; }
+  .closing-large em { color: var(--gold); font-style: italic; }
+  .closing p { font-size: 1rem; color: rgba(245,240,232,0.5); max-width: 44ch; margin: 0 auto; line-height: 1.8; }
+  .closing-rule { width: 40px; height: 2px; background: var(--gold); margin: 2.5rem auto; }
+
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(245,240,232,0.08);
+    padding: 2rem 8vw; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  footer span { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: rgba(245,240,232,0.25); text-transform: uppercase; }
+
+  /* ── SECTION RULE ── */
+  .section-rule { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 3rem; }
+  .section-rule::before, .section-rule::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.12; }
+  .section-rule span { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.35; white-space: nowrap; }
+
+  /* ── FLOATING ILLUSTRATIONS ── */
+  .float-illo { position: absolute; pointer-events: none; z-index: 0; }
+  .float-illo svg { display: block; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes ring {
+    0%,100% { transform: rotate(0deg); }
+    10%     { transform: rotate(-14deg); }
+    20%     { transform: rotate(14deg); }
+    30%     { transform: rotate(-8deg); }
+    40%     { transform: rotate(0deg); }
+  }
+  .float-anim { animation: float 5s ease-in-out infinite; }
+  .ring-anim  { animation: ring 3s ease-in-out infinite; transform-origin: 90px 20px; }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    position: relative; z-index: 1;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 860px) { .hero-illo { display: none; } .float-illo { display: none; } }
+  @media (max-width: 640px) {
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .rule-grid { grid-template-columns: 1fr; }
+    .badge-row { gap: 0.75rem; }
+    .badge { min-width: 110px; padding: 1rem 1.25rem; }
+    footer { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="hero">
+
+  <!-- Building illustration -->
+  <div class="hero-illo">
+    <svg width="300" height="360" viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="55" y="75" width="190" height="250" rx="2" stroke="rgba(200,151,58,0.35)" stroke-width="1.5" fill="none"/>
+      <line x1="55" y1="133" x2="245" y2="133" stroke="rgba(200,151,58,0.12)" stroke-width="1"/>
+      <line x1="55" y1="191" x2="245" y2="191" stroke="rgba(200,151,58,0.12)" stroke-width="1"/>
+      <line x1="55" y1="249" x2="245" y2="249" stroke="rgba(200,151,58,0.12)" stroke-width="1"/>
+      <!-- Windows row 1 -->
+      <rect x="78"  y="94"  width="28" height="20" rx="1" stroke="rgba(200,151,58,0.45)" stroke-width="1" fill="rgba(200,151,58,0.07)"/>
+      <rect x="136" y="94"  width="28" height="20" rx="1" stroke="rgba(200,151,58,0.45)" stroke-width="1" fill="rgba(200,151,58,0.07)"/>
+      <rect x="194" y="94"  width="28" height="20" rx="1" stroke="rgba(200,151,58,0.45)" stroke-width="1" fill="rgba(200,151,58,0.07)"/>
+      <!-- Windows row 2 -->
+      <rect x="78"  y="150" width="28" height="20" rx="1" stroke="rgba(200,151,58,0.45)" stroke-width="1" fill="rgba(200,151,58,0.07)"/>
+      <rect x="136" y="150" width="28" height="20" rx="1" stroke="rgba(200,151,58,0.25)" stroke-width="1" fill="none"/>
+      <rect x="194" y="150" width="28" height="20" rx="1" stroke="rgba(200,151,58,0.45)" stroke-width="1" fill="rgba(200,151,58,0.07)"/>
+      <!-- Windows row 3 -->
+      <rect x="78"  y="208" width="28" height="20" rx="1" stroke="rgba(200,151,58,0.25)" stroke-width="1" fill="none"/>
+      <rect x="136" y="208" width="28" height="20" rx="1" stroke="rgba(200,151,58,0.45)" stroke-width="1" fill="rgba(200,151,58,0.07)"/>
+      <rect x="194" y="208" width="28" height="20" rx="1" stroke="rgba(200,151,58,0.45)" stroke-width="1" fill="rgba(200,151,58,0.07)"/>
+      <!-- Door -->
+      <rect x="125" y="286" width="50" height="39" rx="2" stroke="rgba(200,151,58,0.55)" stroke-width="1.5" fill="none"/>
+      <circle cx="168" cy="307" r="2.5" fill="rgba(200,151,58,0.65)"/>
+      <!-- Roof -->
+      <line x1="44" y1="75" x2="256" y2="75" stroke="rgba(200,151,58,0.25)" stroke-width="1"/>
+      <!-- Flag -->
+      <line x1="150" y1="75" x2="150" y2="36" stroke="rgba(200,151,58,0.35)" stroke-width="1"/>
+      <polygon points="150,36 174,46 150,56" fill="rgba(200,151,58,0.25)"/>
+      <!-- Ground -->
+      <line x1="36" y1="325" x2="264" y2="325" stroke="rgba(200,151,58,0.18)" stroke-width="1"/>
+      <!-- Trees -->
+      <line x1="30" y1="325" x2="30" y2="290" stroke="rgba(200,151,58,0.2)" stroke-width="1"/>
+      <ellipse cx="30" cy="282" rx="12" ry="16" stroke="rgba(200,151,58,0.2)" stroke-width="1" fill="none"/>
+      <line x1="270" y1="325" x2="270" y2="295" stroke="rgba(200,151,58,0.2)" stroke-width="1"/>
+      <ellipse cx="270" cy="287" rx="12" ry="16" stroke="rgba(200,151,58,0.2)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="hero-eyebrow">Artisan Management Group · Welcome Booklet</div>
+  <h1>The <em>Art</em> of the Close.</h1>
+  <p class="hero-sub">Every phone call is a first impression. Every tour is a story. Every follow-up is the difference between a lease and a lost lead.</p>
+  <div class="hero-byline">ARTISAN MANAGEMENT GROUP · LEASING STANDARDS & PRACTICE</div>
+  <div class="scroll-cue">Scroll to begin →</div>
+</section>
+
+
+<!-- ════════════════════ CH.1 — PHONE CALLS ════════════════════ -->
+<section class="dark">
+
+  <!-- Floating phone -->
+  <div class="float-illo" style="right:5vw; top:50%; transform:translateY(-50%);">
+    <svg class="float-anim" width="170" height="210" viewBox="0 0 170 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body -->
+      <rect x="40" y="18" width="88" height="166" rx="14" stroke="rgba(200,151,58,0.32)" stroke-width="1.5" fill="none"/>
+      <!-- Screen glass -->
+      <rect x="50" y="36" width="68" height="106" rx="4" stroke="rgba(200,151,58,0.18)" stroke-width="1" fill="rgba(200,151,58,0.04)"/>
+      <!-- Notch -->
+      <rect x="68" y="24" width="32" height="6" rx="3" fill="rgba(200,151,58,0.14)"/>
+      <!-- Home bar -->
+      <rect x="68" y="158" width="32" height="4" rx="2" fill="rgba(200,151,58,0.18)"/>
+      <!-- Screen lines -->
+      <line x1="60" y1="58"  x2="110" y2="58"  stroke="rgba(200,151,58,0.14)" stroke-width="1"/>
+      <line x1="60" y1="70"  x2="100" y2="70"  stroke="rgba(200,151,58,0.1)"  stroke-width="1"/>
+      <line x1="60" y1="82"  x2="106" y2="82"  stroke="rgba(200,151,58,0.1)"  stroke-width="1"/>
+      <!-- Phone handset icon -->
+      <path d="M72 100 C72 100 74 96 78 96 C82 96 86 100 86 100 C86 100 88 104 84 108 C84 108 82 110 80 110 C76 110 70 104 70 104 C68 102 68 100 72 100Z" stroke="rgba(200,151,58,0.4)" stroke-width="1.2" fill="rgba(200,151,58,0.08)"/>
+      <!-- Ringing arcs -->
+      <path class="ring-anim" d="M26 76 Q16 96 26 116" stroke="rgba(200,151,58,0.22)" stroke-width="1.5" fill="none"/>
+      <path class="ring-anim" d="M18 68 Q4 96 18 124" stroke="rgba(200,151,58,0.13)" stroke-width="1.5" fill="none" style="animation-delay:0.15s"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="chapter-illo">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <rect width="46" height="46" rx="23" fill="rgba(200,151,58,0.12)"/>
+        <path d="M15 17C15 17 17 13 21 13C25 13 29 17 29 17C29 17 31 21 27 25C27 25 25 27 23 27C19 27 13 21 13 21C11 19 11 17 15 17Z" stroke="#c8973a" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="wayfinder wf-gold">INCOMING CALL</div>
+    </div>
+    <div class="chapter-label">Chapter One</div>
+    <h2>The phone rings.<br><em>You have three rings</em><br>to change everything.</h2>
+    <p class="lead">A prospect called. They considered you, typed your number, and pressed call. What happens in the next sixty seconds is entirely up to you.</p>
+  </div>
+
+  <div class="stat-row reveal">
+    <div class="stat-block"><div class="stat-value">3</div><div class="stat-label">Rings to answer<br>professionally</div></div>
+    <div class="stat-block"><div class="stat-value">5</div><div class="stat-label">Steps to lead,<br>connect & close</div></div>
+    <div class="stat-block"><div class="stat-value">1</div><div class="stat-label">Goal: get them<br>in the door</div></div>
+  </div>
+
+  <div class="pull-quote reveal">"Thank you for calling [Community], this is [Name]. How can I help you find your new home today?"</div>
+
+  <div class="steps reveal">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Answer Professionally</div><div class="step-detail">Within 3 rings — smile before you speak. It changes your tone more than you think.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Gather Key Information</div><div class="step-detail">Make it a conversation, not a checklist. What's prompting the move? When? How many people and pets? What features matter? Price range?</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Build Value Before Price</div><div class="step-detail">Match features to what they said matters — always before sharing price.<span class="step-quote">"Since you work from home, the top-floor corner is perfect." Then: "That home starts at $___."</span></div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Invite to Tour</div><div class="step-detail">Give them two options, not an open question.<span class="step-quote">"I'd love to show you around! Does 2pm today or 7pm tomorrow work better for you?"</span></div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Close Strong</div><div class="step-detail">Confirm next steps, log the call in CRM. If it's not logged, it didn't happen. No availability? Refer to a sister community — never leave them empty-handed.</div></div></div>
+  </div>
+
+  <div class="section-rule reveal"><span>After your first 5 calls — what patterns do you notice? What's working?</span></div>
+</section>
+
+
+<!-- ════════════════════ CH.2 — INTERNET LEADS ════════════════════ -->
+<section class="alt">
+
+  <!-- Floating laptop -->
+  <div class="float-illo" style="right:4vw; bottom:4rem; opacity:0.11;">
+    <svg class="float-anim" width="210" height="165" viewBox="0 0 210 165" fill="none" style="animation-delay:0.4s">
+      <!-- Lid -->
+      <rect x="18" y="8" width="174" height="118" rx="7" stroke="#2d6b6b" stroke-width="1.5" fill="none"/>
+      <!-- Screen inner -->
+      <rect x="28" y="18" width="154" height="96" rx="3" stroke="rgba(45,107,107,0.3)" stroke-width="1" fill="rgba(45,107,107,0.03)"/>
+      <!-- Content lines -->
+      <rect x="38" y="30" width="74" height="5" rx="2" fill="rgba(45,107,107,0.15)"/>
+      <rect x="38" y="41" width="100" height="4" rx="2" fill="rgba(45,107,107,0.1)"/>
+      <rect x="38" y="51" width="86" height="4" rx="2" fill="rgba(45,107,107,0.1)"/>
+      <!-- Notification bell -->
+      <path d="M162 30 C162 30 158 34 158 38 L158 44 L166 44 L166 38 C166 34 162 30 162 30Z" stroke="rgba(184,92,56,0.6)" stroke-width="1.2" fill="none"/>
+      <line x1="160" y1="44" x2="164" y2="48" stroke="rgba(184,92,56,0.4)" stroke-width="1"/>
+      <circle cx="162" cy="28" r="4" fill="rgba(184,92,56,0.2)" stroke="rgba(184,92,56,0.6)" stroke-width="1"/>
+      <!-- Clock on screen -->
+      <circle cx="105" cy="80" r="20" stroke="rgba(45,107,107,0.2)" stroke-width="1" fill="none"/>
+      <line x1="105" y1="80" x2="105" y2="66" stroke="rgba(45,107,107,0.3)" stroke-width="1.5"/>
+      <line x1="105" y1="80" x2="116" y2="80" stroke="rgba(45,107,107,0.3)" stroke-width="1.5"/>
+      <!-- Hinge -->
+      <rect x="12" y="124" width="186" height="8" rx="2" stroke="rgba(45,107,107,0.2)" stroke-width="1" fill="rgba(45,107,107,0.03)"/>
+      <!-- Base -->
+      <path d="M4 132 L18 132 L18 150 Q18 158 28 158 L182 158 Q192 158 192 150 L192 132 L206 132" stroke="rgba(45,107,107,0.2)" stroke-width="1" fill="rgba(45,107,107,0.02)"/>
+      <rect x="42" y="138" width="126" height="8" rx="2" fill="rgba(45,107,107,0.06)"/>
+      <rect x="72" y="149" width="66" height="4" rx="2" fill="rgba(45,107,107,0.08)"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="chapter-illo">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <rect width="46" height="46" rx="23" fill="rgba(45,107,107,0.12)"/>
+        <rect x="9" y="12" width="28" height="18" rx="2" stroke="#2d6b6b" stroke-width="1.5" fill="none"/>
+        <line x1="23" y1="30" x2="23" y2="36" stroke="#2d6b6b" stroke-width="1.5"/>
+        <line x1="15" y1="36" x2="31" y2="36" stroke="#2d6b6b" stroke-width="1.5"/>
+        <circle cx="34" cy="12" r="6" fill="rgba(184,92,56,0.15)" stroke="#b85c38" stroke-width="1"/>
+        <text x="34" y="16" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#b85c38" font-weight="600">!</text>
+      </svg>
+      <div class="wayfinder wf-teal">INTERNET LEADS</div>
+    </div>
+    <div class="chapter-label">Chapter Two</div>
+    <h2>The lead came in.<br>The clock is <em>already running.</em></h2>
+    <p class="lead">Internet leads are not emails to get to eventually. They are warm prospects with open tabs. Your response time is your first impression.</p>
+  </div>
+
+  <div class="badge-row reveal">
+    <div class="badge badge-rust"><div class="badge-val">&lt;1h</div><div class="badge-desc">Response time<br>for all internet leads</div></div>
+    <div class="badge badge-teal"><div class="badge-val">&lt;1h</div><div class="badge-desc">Overnight leads<br>next business day AM</div></div>
+    <div class="badge badge-gold"><div class="badge-val">1×</div><div class="badge-desc">Minimum weekly<br>listing site audit</div></div>
+  </div>
+
+  <div class="pull-quote reveal" style="color:var(--teal);">Do not give up after one attempt. Continue follow-up via all channels until contact is made.</div>
+
+  <div class="rule-grid reveal">
+    <div class="rule-card"><h4>Every Lead, Every Time</h4><ul><li>Respond within 1 hour of receipt</li><li>Set a tour appointment on every single contact</li><li>Multi-channel follow-up until contact is made</li><li>Community Manager owns all internet lead tracking</li></ul></div>
+    <div class="rule-card"><h4>Listing Site Hygiene</h4><ul><li>Audit all listing sites weekly at minimum</li><li>Daily audit is strongly recommended</li><li>Your online presence is always someone's first impression</li></ul></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════ CH.3 — THE TOUR ════════════════════ -->
+<section class="dark">
+
+  <!-- Floating door -->
+  <div class="float-illo" style="right:5vw; top:50%; transform:translateY(-50%);">
+    <svg class="float-anim" width="154" height="234" viewBox="0 0 154 234" fill="none" style="animation-delay:0.9s">
+      <!-- Frame -->
+      <rect x="16" y="16" width="122" height="200" rx="3" stroke="rgba(200,151,58,0.28)" stroke-width="2" fill="none"/>
+      <!-- Door -->
+      <rect x="24" y="24" width="106" height="184" rx="2" stroke="rgba(200,151,58,0.2)" stroke-width="1.5" fill="rgba(200,151,58,0.03)"/>
+      <!-- Upper panels -->
+      <rect x="34" y="36"  width="40" height="54" rx="2" stroke="rgba(200,151,58,0.18)" stroke-width="1" fill="none"/>
+      <rect x="80" y="36"  width="40" height="54" rx="2" stroke="rgba(200,151,58,0.18)" stroke-width="1" fill="none"/>
+      <!-- Lower panels -->
+      <rect x="34" y="102" width="40" height="88" rx="2" stroke="rgba(200,151,58,0.18)" stroke-width="1" fill="none"/>
+      <rect x="80" y="102" width="40" height="88" rx="2" stroke="rgba(200,151,58,0.18)" stroke-width="1" fill="none"/>
+      <!-- Knob -->
+      <circle cx="106" cy="145" r="6"   stroke="rgba(200,151,58,0.5)" stroke-width="1.5" fill="rgba(200,151,58,0.1)"/>
+      <circle cx="106" cy="145" r="2"   fill="rgba(200,151,58,0.5)"/>
+      <!-- Keyhole -->
+      <circle cx="106" cy="159" r="3"   stroke="rgba(200,151,58,0.3)" stroke-width="1" fill="none"/>
+      <rect x="105" y="161" width="2" height="5" fill="rgba(200,151,58,0.2)"/>
+      <!-- Hinges -->
+      <rect x="24" y="46"  width="6" height="14" rx="1" fill="rgba(200,151,58,0.18)"/>
+      <rect x="24" y="152" width="6" height="14" rx="1" fill="rgba(200,151,58,0.18)"/>
+      <!-- Step -->
+      <rect x="6"  y="214" width="142" height="8" rx="2" stroke="rgba(200,151,58,0.18)" stroke-width="1" fill="rgba(200,151,58,0.03)"/>
+      <!-- Mat -->
+      <rect x="26" y="222" width="102" height="6" rx="1" stroke="rgba(200,151,58,0.13)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="chapter-illo">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <rect width="46" height="46" rx="23" fill="rgba(200,151,58,0.12)"/>
+        <rect x="13" y="9"  width="20" height="30" rx="2" stroke="#c8973a" stroke-width="1.5" fill="none"/>
+        <circle cx="29" cy="24" r="2" fill="#c8973a"/>
+        <rect x="9" y="39" width="28" height="3" rx="1" fill="rgba(200,151,58,0.3)"/>
+      </svg>
+      <div class="wayfinder wf-gold">COMMUNITY TOUR</div>
+    </div>
+    <div class="chapter-label">Chapter Three</div>
+    <h2>They showed up.<br>Now make them<br><em>feel at home.</em></h2>
+    <p class="lead">The tour is not a property walkthrough. It is a narrative. You are the guide. The unit is the destination. The lease is the ending.</p>
+  </div>
+
+  <div class="steps reveal">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Greet & Prepare</div><div class="step-detail">Stand to greet with a smile. Look professional and confident. Confirm their name and ask for a photo ID — hold it until you return.<span class="step-quote">"I'm so glad you stopped by today, [Name]!"</span></div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Follow the Same Path Every Time</div><div class="step-detail">Clubhouse/Office → Amenities/Grounds → Model or Vacant Unit → Neighborhood → Return to Office. NEVER alter your route based on who is touring — this is a Fair Housing requirement.<span class="step-quote">Use "convenient" or "close to" for the neighborhood. Never "safe" or "secure."</span></div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Engage Along the Way</div><div class="step-detail">Keep conversation natural, upbeat, and genuinely curious. Tie the community to what they told you on the phone.<span class="step-quote">"How does this layout feel for you?" / "Since you mentioned you have a dog, you'll absolutely love our dog park."</span></div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Build Value & Close</div><div class="step-detail">Summarize everything you walked through. Then ask for the application with confidence — not hesitation.<span class="step-quote">"This home is $___ and includes everything we just walked through. Let's get your application started — I can pull it up right now."</span></div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Follow Up</div><div class="step-detail">Within 24 hours: call or email referencing something specific from the tour. Within 3 days: second contact — warm, not pushy.<span class="step-quote">Confidence + Connection = Conversions</span></div></div></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════ CH.4 — FOLLOW-UP ════════════════════ -->
+<section>
+
+  <!-- Floating calendar -->
+  <div class="float-illo" style="right:4vw; top:4rem; opacity:0.1;">
+    <svg class="float-anim" width="170" height="170" viewBox="0 0 170 170" fill="none" style="animation-delay:0.25s">
+      <rect x="14" y="26" width="142" height="130" rx="6" stroke="#3d4a5c" stroke-width="1.5" fill="none"/>
+      <rect x="14" y="26" width="142" height="30" rx="6" fill="rgba(61,74,92,0.12)"/>
+      <rect x="14" y="42" width="142" height="14" fill="rgba(61,74,92,0.12)"/>
+      <rect x="46" y="12" width="12" height="22" rx="6" stroke="#3d4a5c" stroke-width="1.5" fill="none"/>
+      <rect x="112" y="12" width="12" height="22" rx="6" stroke="#3d4a5c" stroke-width="1.5" fill="none"/>
+      <line x1="14" y1="76"  x2="156" y2="76"  stroke="rgba(61,74,92,0.13)" stroke-width="1"/>
+      <line x1="14" y1="104" x2="156" y2="104" stroke="rgba(61,74,92,0.13)" stroke-width="1"/>
+      <line x1="14" y1="132" x2="156" y2="132" stroke="rgba(61,74,92,0.13)" stroke-width="1"/>
+      <line x1="56"  y1="56" x2="56"  y2="156" stroke="rgba(61,74,92,0.09)" stroke-width="1"/>
+      <line x1="98"  y1="56" x2="98"  y2="156" stroke="rgba(61,74,92,0.09)" stroke-width="1"/>
+      <line x1="140" y1="56" x2="140" y2="156" stroke="rgba(61,74,92,0.09)" stroke-width="1"/>
+      <circle cx="35" cy="90" r="11" fill="rgba(200,151,58,0.18)" stroke="rgba(200,151,58,0.45)" stroke-width="1"/>
+      <path d="M67 88 L71 92 L80 82" stroke="rgba(61,74,92,0.38)" stroke-width="1.5" fill="none"/>
+      <path d="M109 116 L113 120 L122 110" stroke="rgba(61,74,92,0.38)" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="chapter-illo">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <rect width="46" height="46" rx="23" fill="rgba(61,74,92,0.1)"/>
+        <circle cx="23" cy="26" r="13" stroke="#3d4a5c" stroke-width="1.5" fill="none"/>
+        <line x1="23" y1="26" x2="23" y2="17" stroke="#3d4a5c" stroke-width="1.5"/>
+        <line x1="23" y1="26" x2="30" y2="26" stroke="#3d4a5c" stroke-width="1.5"/>
+        <rect x="17" y="11" width="5" height="7" rx="2.5" fill="#3d4a5c" opacity="0.35"/>
+        <rect x="24" y="11" width="5" height="7" rx="2.5" fill="#3d4a5c" opacity="0.35"/>
+      </svg>
+      <div class="wayfinder wf-slate">PROSPECT FOLLOW-UP</div>
+    </div>
+    <div class="chapter-label">Chapter Four</div>
+    <h2>The tour ended.<br>The <em>relationship</em> didn't.</h2>
+    <p class="lead">Most leases are not signed on the day of the tour. They are earned in the days after — through consistent, warm, specific follow-up. Every lead. Every time.</p>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="timeline-item"><div class="timeline-dot">Day<br>0</div><div class="timeline-content"><strong>Same Day (or by 10:00 AM next morning)</strong><p>Call to ask if they have further questions and whether they've made a decision.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">Day<br>1</div><div class="timeline-content"><strong>Text (if prospect agreed)</strong><p>"Hi [Name]! Great meeting you at [Community]. Let me know if you have questions or are ready to apply!"</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">Day<br>3</div><div class="timeline-content"><strong>Second Follow-Up</strong><p>Phone or text. Stay warm, not pushy.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">Day<br>7+</div><div class="timeline-content"><strong>Continue Outreach</strong><p>All available channels until the prospect commits or declines.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">✓</div><div class="timeline-content"><strong>Always Log in Guest Card / CRM</strong><p>If it's not logged, it didn't happen.</p></div></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════ CH.5 — PET POLICY ════════════════════ -->
+<section class="teal-bg">
+
+  <!-- Floating paw -->
+  <div class="float-illo" style="right:4vw; top:50%; transform:translateY(-50%); opacity:0.13;">
+    <svg class="float-anim" width="190" height="190" viewBox="0 0 190 190" fill="none" style="animation-delay:0.6s">
+      <ellipse cx="95" cy="116" rx="40" ry="46" stroke="#f5f0e8" stroke-width="2" fill="rgba(245,240,232,0.05)"/>
+      <ellipse cx="46" cy="76" rx="17" ry="22" stroke="#f5f0e8" stroke-width="1.5" fill="rgba(245,240,232,0.05)"/>
+      <ellipse cx="78" cy="54" rx="17" ry="22" stroke="#f5f0e8" stroke-width="1.5" fill="rgba(245,240,232,0.05)"/>
+      <ellipse cx="112" cy="54" rx="17" ry="22" stroke="#f5f0e8" stroke-width="1.5" fill="rgba(245,240,232,0.05)"/>
+      <ellipse cx="144" cy="76" rx="17" ry="22" stroke="#f5f0e8" stroke-width="1.5" fill="rgba(245,240,232,0.05)"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="chapter-illo">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <rect width="46" height="46" rx="23" fill="rgba(245,240,232,0.12)"/>
+        <ellipse cx="23" cy="30" rx="9" ry="10" stroke="#c8973a" stroke-width="1.5" fill="none"/>
+        <ellipse cx="11" cy="21" rx="4" ry="5" stroke="#c8973a" stroke-width="1.2" fill="none"/>
+        <ellipse cx="19" cy="16" rx="4" ry="5" stroke="#c8973a" stroke-width="1.2" fill="none"/>
+        <ellipse cx="27" cy="16" rx="4" ry="5" stroke="#c8973a" stroke-width="1.2" fill="none"/>
+        <ellipse cx="35" cy="21" rx="4" ry="5" stroke="#c8973a" stroke-width="1.2" fill="none"/>
+      </svg>
+      <div class="wayfinder wf-gold">PET POLICY</div>
+    </div>
+    <div class="chapter-label">Chapter Five</div>
+    <h2>They're not just<br>bringing a pet.<br>They're bringing <em>family.</em></h2>
+    <p class="lead">Pet policy is not fine print. For 57% of renters, it's essential. Know it cold. Say it confidently. Handle it correctly.</p>
+  </div>
+
+  <div class="stat-row reveal">
+    <div class="stat-block"><div class="stat-value">2</div><div class="stat-label">Pets max<br>per apartment</div></div>
+    <div class="stat-block"><div class="stat-value">30</div><div class="stat-label">Gallon max<br>for fish tanks</div></div>
+    <div class="stat-block"><div class="stat-value">RM</div><div class="stat-label">All exceptions<br>approved in writing</div></div>
+  </div>
+
+  <div class="rule-grid reveal">
+    <div class="rule-card" style="background:rgba(245,240,232,0.1); border:1px solid rgba(245,240,232,0.15);">
+      <h4 style="color:var(--gold);">Accepted Animals</h4>
+      <ul style="color:rgba(245,240,232,0.75);">
+        <li>Dogs, cats, fish, and birds</li><li>No exotic species or reptiles</li>
+        <li>All pets must meet community weight & breed criteria</li>
+        <li>Exceptions need Regional Manager approval in writing</li>
+      </ul>
+    </div>
+    <div class="rule-card" style="background:rgba(245,240,232,0.1); border:1px solid rgba(245,240,232,0.15);">
+      <h4 style="color:var(--gold);">Required Documentation</h4>
+      <ul style="color:rgba(245,240,232,0.75);">
+        <li>Animal Addendum signed before or at move-in</li>
+        <li>Pet DNA collection at or before move-in (if used)</li>
+        <li>Service animals & ESAs governed by Fair Housing law</li>
+        <li>Contact Regional Manager for ESA guidance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════ CH.6 — APPLICATION ════════════════════ -->
+<section class="alt">
+
+  <!-- Floating clipboard -->
+  <div class="float-illo" style="right:4vw; top:50%; transform:translateY(-50%); opacity:0.1;">
+    <svg class="float-anim" width="148" height="196" viewBox="0 0 148 196" fill="none" style="animation-delay:0.15s">
+      <rect x="16" y="26" width="116" height="160" rx="4" stroke="#b85c38" stroke-width="1.5" fill="none"/>
+      <rect x="48" y="14" width="52" height="24" rx="4" stroke="#b85c38" stroke-width="1.5" fill="rgba(184,92,56,0.05)"/>
+      <rect x="58" y="7"  width="32" height="14" rx="7" stroke="#b85c38" stroke-width="1.5" fill="none"/>
+      <line x1="30" y1="60"  x2="118" y2="60"  stroke="rgba(184,92,56,0.28)" stroke-width="1"/>
+      <line x1="30" y1="76"  x2="118" y2="76"  stroke="rgba(184,92,56,0.2)"  stroke-width="1"/>
+      <line x1="30" y1="92"  x2="98"  y2="92"  stroke="rgba(184,92,56,0.2)"  stroke-width="1"/>
+      <line x1="30" y1="108" x2="118" y2="108" stroke="rgba(184,92,56,0.2)"  stroke-width="1"/>
+      <line x1="30" y1="124" x2="104" y2="124" stroke="rgba(184,92,56,0.2)"  stroke-width="1"/>
+      <line x1="30" y1="158" x2="118" y2="158" stroke="rgba(184,92,56,0.38)" stroke-width="1.5"/>
+      <rect x="30" y="136" width="10" height="10" rx="1" stroke="rgba(184,92,56,0.38)" stroke-width="1" fill="none"/>
+      <path d="M32 141 L35 144 L40 138" stroke="rgba(184,92,56,0.6)" stroke-width="1.2" fill="none"/>
+      <rect x="30" y="150" width="10" height="10" rx="1" stroke="rgba(184,92,56,0.38)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="chapter-illo">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <rect width="46" height="46" rx="23" fill="rgba(184,92,56,0.1)"/>
+        <rect x="13" y="10" width="20" height="28" rx="2" stroke="#b85c38" stroke-width="1.5" fill="none"/>
+        <rect x="18" y="6"  width="10" height="8"  rx="4" stroke="#b85c38" stroke-width="1.5" fill="none"/>
+        <line x1="17" y1="20" x2="29" y2="20" stroke="#b85c38" stroke-width="1" opacity="0.5"/>
+        <line x1="17" y1="26" x2="29" y2="26" stroke="#b85c38" stroke-width="1" opacity="0.5"/>
+        <path d="M17 32 L20 35 L26 29" stroke="#b85c38" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="wayfinder wf-rust">APPLICATION & APPROVAL</div>
+    </div>
+    <div class="chapter-label">Chapter Six</div>
+    <h2>Every application<br>is a <em>promise.</em><br>Handle it accordingly.</h2>
+    <p class="lead">The application process is where excitement turns into commitment — and where errors turn into fair housing violations. Precision is not optional.</p>
+  </div>
+
+  <div class="steps light reveal">
+    <div class="step"><div class="step-num">→</div><div class="step-body"><div class="step-title">Rental Criteria First</div><div class="step-detail">Every applicant signs the Rental Criteria document before submitting an application. No exceptions.</div></div></div>
+    <div class="step"><div class="step-num">→</div><div class="step-body"><div class="step-title">All Adults Apply</div><div class="step-detail">All applicants age 18+ must submit an application — jointly or individually per applicable state law.</div></div></div>
+    <div class="step"><div class="step-num">→</div><div class="step-body"><div class="step-title">Complete Documentation</div><div class="step-detail">Verify all documents are completed accurately and signed by all required parties.</div></div></div>
+    <div class="step"><div class="step-num">→</div><div class="step-body"><div class="step-title">Collect Fees at Submission</div><div class="step-detail">All required fees and deposits must be collected at the time of application submission.</div></div></div>
+    <div class="step"><div class="step-num">→</div><div class="step-body"><div class="step-title">Third-Party Screening</div><div class="step-detail">Process every application through the designated third-party resident screening service.</div></div></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════ CLOSING ════════════════════ -->
+<section class="closing">
+  <!-- large faded key -->
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0.04;pointer-events:none;">
+    <svg width="420" height="420" viewBox="0 0 420 420" fill="none">
+      <circle cx="145" cy="165" r="105" stroke="#f5f0e8" stroke-width="3" fill="none"/>
+      <circle cx="145" cy="165" r="62"  stroke="#f5f0e8" stroke-width="2" fill="none"/>
+      <line x1="228" y1="165" x2="396" y2="165" stroke="#f5f0e8" stroke-width="3"/>
+      <rect x="356" y="153" width="18" height="32" rx="2" fill="#f5f0e8" opacity="0.8"/>
+      <rect x="322" y="161" width="18" height="24" rx="2" fill="#f5f0e8" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="chapter-label" style="color:var(--gold);text-align:center;">The Standard</div>
+    <div class="closing-large">Confidence.<br><em>Connection.</em><br>Conversion.</div>
+    <div class="closing-rule"></div>
+    <p>Every call answered. Every lead logged. Every tour consistent. Every follow-up warm. Every application airtight. This is not a checklist — it is a craft.</p>
+  </div>
+</section>
+
+<footer>
+  <span>Artisan Management Group</span>
+  <span>Welcome Booklet · Leasing Standards</span>
+  <span>If it's not logged, it didn't happen.</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => obs.observe(el));
+
+  document.querySelectorAll('.steps .step, .stat-block, .badge, .timeline-item, .rule-card').forEach((el, i) => {
+    const d = (i % 5) * 90;
+    el.style.cssText += `opacity:0;transform:translateY(16px);transition:opacity .55s ease ${d}ms,transform .55s ease ${d}ms;`;
+    const pr = el.closest('.reveal');
+    if (pr) {
+      const o2 = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { el.style.opacity='1'; el.style.transform='translateY(0)'; o2.unobserve(e.target); } });
+      }, { threshold: 0.05 });
+      o2.observe(pr);
+    }
+  });
+</script>
+</body>
+</html>
