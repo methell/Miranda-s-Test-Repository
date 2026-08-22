@@ -1,4 +1,13 @@
+/* Type: Fraunces for the wordmark and headings (soft, slightly wonky serif —
+   carries the "cute" without tipping into novelty), DM Sans for everything
+   you actually read and click. Single-theme by choice: this is a pastel candy
+   world that doesn't invert meaningfully, so every color is painted explicitly
+   and the page holds on any background. */
+
 :root {
+  --display: "Fraunces", "Georgia", serif;
+  --body: "DM Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+
   --pink: #ffb6c1;
   --pink-deep: #ff8fab;
   --lavender: #d8c7f5;
@@ -18,7 +27,7 @@
 
 body {
   margin: 0;
-  font-family: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--body);
   background:
     radial-gradient(circle at 8% 4%, #ffe3ec 0%, transparent 42%),
     radial-gradient(circle at 92% 12%, #e6dcfb 0%, transparent 38%),
@@ -40,9 +49,14 @@ header {
 }
 
 header h1 {
-  font-size: 2.3rem;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  font-size: 2.5rem;
+  font-weight: 600;
   margin: 0 0 4px;
-  letter-spacing: 0.4px;
+  letter-spacing: -0.6px;
+  text-wrap: balance;
 }
 
 header p {
@@ -169,7 +183,11 @@ main {
 }
 
 .section-bar h2 {
-  font-size: 1.15rem;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   margin: 0;
   flex: 1;
 }
@@ -317,14 +335,22 @@ main {
 }
 
 .results-head h2 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   flex: 1 1 220px;
+  text-wrap: balance;
 }
 
 .results-head h2 span { color: var(--pink-deep); }
 
 .progress-wrap { flex: 1 1 180px; min-width: 160px; }
+#progressLabel { font-variant-numeric: tabular-nums; }
+#savedCount { font-variant-numeric: tabular-nums; }
+.saved-card .p { font-variant-numeric: tabular-nums; }
 
 .progress-track {
   height: 8px;
@@ -540,14 +566,23 @@ main {
   margin: auto;
 }
 
-.modal h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.modal h2 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
 .modal .sub { margin: 0 0 18px; font-size: 0.85rem; color: var(--text-soft); }
 
 .field { margin-bottom: 13px; position: relative; }
 
 .field label {
   display: block;
-  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
   color: var(--text-soft);
   margin-bottom: 5px;
   font-weight: 700;
@@ -643,6 +678,20 @@ main {
 }
 
 .test-link:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 3px solid var(--lavender-deep);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 footer {
   text-align: center;

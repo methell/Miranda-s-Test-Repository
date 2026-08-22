@@ -25,7 +25,8 @@ device you open it on.
 
 1. Go to this repo on GitHub → **Settings** → **Pages** (left sidebar)
 2. Under **Source**, choose **Deploy from a branch**
-3. Pick branch `main` and folder `/ (root)`, then **Save**
+3. Pick the branch this code is on — `claude/cute-shopping-app-t0dovj`, or `main`
+   once it's merged — and folder `/ (root)`, then **Save**
 4. Wait about a minute, refresh, and GitHub shows you your link — something like
    `https://methell.github.io/Miranda-s-Test-Repository/`
 

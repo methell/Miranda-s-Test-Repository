@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop Hub 🛍️</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
 <style>
+/* Type: Fraunces for the wordmark and headings (soft, slightly wonky serif —
+   carries the "cute" without tipping into novelty), DM Sans for everything
+   you actually read and click. Single-theme by choice: this is a pastel candy
+   world that doesn't invert meaningfully, so every color is painted explicitly
+   and the page holds on any background. */
+
 :root {
+  --display: "Fraunces", "Georgia", serif;
+  --body: "DM Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+
   --pink: #ffb6c1;
   --pink-deep: #ff8fab;
   --lavender: #d8c7f5;
@@ -26,7 +38,7 @@
 
 body {
   margin: 0;
-  font-family: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--body);
   background:
     radial-gradient(circle at 8% 4%, #ffe3ec 0%, transparent 42%),
     radial-gradient(circle at 92% 12%, #e6dcfb 0%, transparent 38%),
@@ -48,9 +60,14 @@ header {
 }
 
 header h1 {
-  font-size: 2.3rem;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  font-size: 2.5rem;
+  font-weight: 600;
   margin: 0 0 4px;
-  letter-spacing: 0.4px;
+  letter-spacing: -0.6px;
+  text-wrap: balance;
 }
 
 header p {
@@ -177,7 +194,11 @@ main {
 }
 
 .section-bar h2 {
-  font-size: 1.15rem;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   margin: 0;
   flex: 1;
 }
@@ -325,14 +346,22 @@ main {
 }
 
 .results-head h2 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   flex: 1 1 220px;
+  text-wrap: balance;
 }
 
 .results-head h2 span { color: var(--pink-deep); }
 
 .progress-wrap { flex: 1 1 180px; min-width: 160px; }
+#progressLabel { font-variant-numeric: tabular-nums; }
+#savedCount { font-variant-numeric: tabular-nums; }
+.saved-card .p { font-variant-numeric: tabular-nums; }
 
 .progress-track {
   height: 8px;
@@ -548,14 +577,23 @@ main {
   margin: auto;
 }
 
-.modal h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.modal h2 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
 .modal .sub { margin: 0 0 18px; font-size: 0.85rem; color: var(--text-soft); }
 
 .field { margin-bottom: 13px; position: relative; }
 
 .field label {
   display: block;
-  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
   color: var(--text-soft);
   margin-bottom: 5px;
   font-weight: 700;
@@ -651,6 +689,20 @@ main {
 }
 
 .test-link:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 3px solid var(--lavender-deep);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 footer {
   text-align: center;
@@ -1522,11 +1574,34 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeStoreModal(); closeSaveModal(); }
 });
 
-$("exportBtn").onclick = () => {
-  const blob = new Blob([JSON.stringify({ stores, saved }, null, 2)], { type: "application/json" });
+// Hosted as a plain file or on GitHub Pages, a normal download link works.
+// Inside the claude.ai artifact viewer, pages can't start their own downloads,
+// so we hand the file to the host's save prompt instead.
+$("exportBtn").onclick = async () => {
+  const json = JSON.stringify({ stores, saved }, null, 2);
+  const filename = "shop-hub-backup.json";
+
+  const claudeHost = typeof claude !== "undefined" && claude.use ? claude : null;
+  if (claudeHost) {
+    try {
+      const downloads = await claudeHost.use("downloads");
+      if (downloads) {
+        try {
+          await downloads.save({ filename, data: json });
+        } catch (err) {
+          if (err && err.code !== "declined") {
+            alert("Couldn't save your backup here. Try opening Shop Hub as its own page.");
+          }
+        }
+        return;
+      }
+    } catch { /* fall through to the plain download */ }
+  }
+
+  const blob = new Blob([json], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "shop-hub-backup.json";
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(a.href);
 };

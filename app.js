@@ -598,11 +598,34 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeStoreModal(); closeSaveModal(); }
 });
 
-$("exportBtn").onclick = () => {
-  const blob = new Blob([JSON.stringify({ stores, saved }, null, 2)], { type: "application/json" });
+// Hosted as a plain file or on GitHub Pages, a normal download link works.
+// Inside the claude.ai artifact viewer, pages can't start their own downloads,
+// so we hand the file to the host's save prompt instead.
+$("exportBtn").onclick = async () => {
+  const json = JSON.stringify({ stores, saved }, null, 2);
+  const filename = "shop-hub-backup.json";
+
+  const claudeHost = typeof claude !== "undefined" && claude.use ? claude : null;
+  if (claudeHost) {
+    try {
+      const downloads = await claudeHost.use("downloads");
+      if (downloads) {
+        try {
+          await downloads.save({ filename, data: json });
+        } catch (err) {
+          if (err && err.code !== "declined") {
+            alert("Couldn't save your backup here. Try opening Shop Hub as its own page.");
+          }
+        }
+        return;
+      }
+    } catch { /* fall through to the plain download */ }
+  }
+
+  const blob = new Blob([json], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "shop-hub-backup.json";
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(a.href);
 };
