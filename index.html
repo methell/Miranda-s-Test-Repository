@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Hub 🛍️</title>
+<style>
+  :root {
+    --pink: #ffb6c1;
+    --pink-deep: #ff8fab;
+    --lavender: #d8c7f5;
+    --mint: #baf2d1;
+    --cream: #fff7f0;
+    --card: #ffffff;
+    --text: #4a3f4d;
+    --text-soft: #8a7d8e;
+    --shadow: 0 8px 24px rgba(255, 143, 171, 0.18);
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Trebuchet MS", -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, #ffe3ec 0%, transparent 45%),
+      radial-gradient(circle at 90% 20%, #e6dcfb 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, #d7f5e3 0%, transparent 45%),
+      var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  header {
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+
+  header h1 {
+    font-size: 2.4rem;
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    color: var(--text-soft);
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .toolbar {
+    max-width: 900px;
+    margin: 28px auto 10px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .search-box {
+    flex: 1 1 260px;
+    max-width: 340px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 12px 18px 12px 40px;
+    border-radius: 999px;
+    border: 2px solid #ffe0e9;
+    background: var(--card);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus { border-color: var(--pink-deep); }
+
+  .search-box::before {
+    content: "🔍";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .chip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 2px solid transparent;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .chip:hover { border-color: var(--pink); }
+  .chip.active {
+    background: var(--pink-deep);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 143, 171, 0.4);
+  }
+
+  .add-btn {
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s;
+  }
+
+  .add-btn:hover { transform: translateY(-2px); }
+
+  main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .store-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.18s, box-shadow 0.18s;
+    border: 2px solid transparent;
+  }
+
+  .store-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(255, 143, 171, 0.28);
+  }
+
+  .store-emoji {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+
+  .store-name {
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+
+  .store-category {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    background: var(--cream);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .card-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.9);
+    border: none;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .icon-btn:hover { transform: scale(1.1); }
+
+  .fav-star {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 1.1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    filter: grayscale(1) opacity(0.4);
+  }
+
+  .fav-star.active {
+    filter: none;
+  }
+
+  .empty-state {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--text-soft);
+  }
+
+  .empty-state .big {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  /* Modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 63, 77, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  }
+
+  .modal h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #f0e4ea;
+    font-size: 0.95rem;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .field input:focus, .field select:focus { border-color: var(--pink-deep); }
+
+  .emoji-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .emoji-choice {
+    font-size: 1.3rem;
+    padding: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: var(--cream);
+  }
+
+  .emoji-choice.selected {
+    border-color: var(--pink-deep);
+    background: #ffe0e9;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .modal-actions button {
+    flex: 1;
+    padding: 11px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .btn-cancel {
+    background: var(--cream);
+    color: var(--text-soft);
+  }
+
+  .btn-save {
+    background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+    color: white;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    margin-top: 50px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛍️ Shop Hub</h1>
+  <p>Every favorite store, one cute little place.</p>
+</header>
+
+<div class="toolbar">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search your stores...">
+  </div>
+  <button class="add-btn" id="openAddModal">+ Add Store</button>
+</div>
+
+<div class="chip-row" id="categoryChips"></div>
+
+<main>
+  <div class="grid" id="storeGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="big">🧺</div>
+    <p>No stores yet. Add your first favorite shop above!</p>
+  </div>
+</main>
+
+<footer>made with 💕 for your shopping list</footer>
+
+<div class="overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">Add a Store</h2>
+    <input type="hidden" id="editId">
+    <div class="field">
+      <label>Store name</label>
+      <input type="text" id="storeName" placeholder="e.g. Target">
+    </div>
+    <div class="field">
+      <label>Website URL</label>
+      <input type="text" id="storeUrl" placeholder="e.g. target.com">
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <input type="text" id="storeCategory" list="categoryList" placeholder="e.g. Clothing">
+      <datalist id="categoryList"></datalist>
+    </div>
+    <div class="field">
+      <label>Pick an icon</label>
+      <div class="emoji-picker" id="emojiPicker"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelModal">Cancel</button>
+      <button class="btn-save" id="saveStore">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "shopHub.stores";
+  const EMOJIS = ["🛒","👗","👟","💄","📚","🎮","🏠","🐾","🍔","💻","🎀","🧸","🕯️","🌿","💍","🧴","🍩","🎨"];
+
+  const seedStores = [
+    { id: crypto.randomUUID(), name: "Target", url: "https://www.target.com", category: "General", emoji: "🎯", fav: true },
+    { id: crypto.randomUUID(), name: "Etsy", url: "https://www.etsy.com", category: "Handmade", emoji: "🎨", fav: true },
+    { id: crypto.randomUUID(), name: "Sephora", url: "https://www.sephora.com", category: "Beauty", emoji: "💄", fav: false },
+  ];
+
+  function loadStores() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seedStores));
+      return seedStores;
+    }
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return [];
+    }
+  }
+
+  function saveStores(stores) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stores));
+  }
+
+  let stores = loadStores();
+  let activeCategory = "All";
+  let searchTerm = "";
+  let selectedEmoji = EMOJIS[0];
+
+  const storeGrid = document.getElementById("storeGrid");
+  const emptyState = document.getElementById("emptyState");
+  const categoryChips = document.getElementById("categoryChips");
+  const searchInput = document.getElementById("searchInput");
+  const modalOverlay = document.getElementById("modalOverlay");
+  const modalTitle = document.getElementById("modalTitle");
+  const emojiPicker = document.getElementById("emojiPicker");
+  const categoryList = document.getElementById("categoryList");
+
+  function normalizeUrl(url) {
+    url = url.trim();
+    if (!/^https?:\/\//i.test(url)) {
+      url = "https://" + url;
+    }
+    return url;
+  }
+
+  function getCategories() {
+    const cats = new Set(stores.map(s => s.category || "Uncategorized"));
+    return ["All", "Favorites", ...Array.from(cats).sort()];
+  }
+
+  function renderChips() {
+    categoryChips.innerHTML = "";
+    getCategories().forEach(cat => {
+      const chip = document.createElement("div");
+      chip.className = "chip" + (cat === activeCategory ? " active" : "");
+      chip.textContent = cat === "Favorites" ? "⭐ Favorites" : cat;
+      chip.onclick = () => {
+        activeCategory = cat;
+        render();
+      };
+      categoryChips.appendChild(chip);
+    });
+  }
+
+  function renderEmojiPicker() {
+    emojiPicker.innerHTML = "";
+    EMOJIS.forEach(e => {
+      const el = document.createElement("div");
+      el.className = "emoji-choice" + (e === selectedEmoji ? " selected" : "");
+      el.textContent = e;
+      el.onclick = () => {
+        selectedEmoji = e;
+        renderEmojiPicker();
+      };
+      emojiPicker.appendChild(el);
+    });
+  }
+
+  function renderDatalist() {
+    categoryList.innerHTML = "";
+    Array.from(new Set(stores.map(s => s.category).filter(Boolean))).forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      categoryList.appendChild(opt);
+    });
+  }
+
+  function renderGrid() {
+    let filtered = stores.filter(s => {
+      const matchesSearch = s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (s.category || "").toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesCat =
+        activeCategory === "All" ||
+        (activeCategory === "Favorites" && s.fav) ||
+        s.category === activeCategory;
+      return matchesSearch && matchesCat;
+    });
+
+    storeGrid.innerHTML = "";
+    emptyState.style.display = filtered.length === 0 ? "block" : "none";
+
+    filtered.forEach(store => {
+      const card = document.createElement("a");
+      card.className = "store-card";
+      card.href = store.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+
+      const hue = hashHue(store.name);
+      card.innerHTML = `
+        <button class="fav-star ${store.fav ? "active" : ""}" title="Favorite">⭐</button>
+        <div class="card-actions">
+          <button class="icon-btn edit-btn" title="Edit">✏️</button>
+          <button class="icon-btn delete-btn" title="Remove">🗑️</button>
+        </div>
+        <div class="store-emoji" style="background:hsl(${hue}, 70%, 90%);">${store.emoji || "🛍️"}</div>
+        <div class="store-name">${escapeHtml(store.name)}</div>
+        <div class="store-category">${escapeHtml(store.category || "Uncategorized")}</div>
+      `;
+
+      card.querySelector(".fav-star").onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        store.fav = !store.fav;
+        saveStores(stores);
+        render();
+      };
+
+      card.querySelector(".edit-btn").onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openModal(store);
+      };
+
+      card.querySelector(".delete-btn").onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (confirm(`Remove ${store.name} from your Shop Hub?`)) {
+          stores = stores.filter(s => s.id !== store.id);
+          saveStores(stores);
+          render();
+        }
+      };
+
+      storeGrid.appendChild(card);
+    });
+  }
+
+  function hashHue(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    return Math.abs(hash) % 360;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function render() {
+    renderChips();
+    renderGrid();
+    renderDatalist();
+  }
+
+  function openModal(store) {
+    document.getElementById("editId").value = store ? store.id : "";
+    document.getElementById("storeName").value = store ? store.name : "";
+    document.getElementById("storeUrl").value = store ? store.url : "";
+    document.getElementById("storeCategory").value = store ? store.category : "";
+    selectedEmoji = store ? store.emoji : EMOJIS[0];
+    modalTitle.textContent = store ? "Edit Store" : "Add a Store";
+    renderEmojiPicker();
+    modalOverlay.classList.add("open");
+    document.getElementById("storeName").focus();
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove("open");
+  }
+
+  document.getElementById("openAddModal").onclick = () => openModal(null);
+  document.getElementById("cancelModal").onclick = closeModal;
+  modalOverlay.onclick = (e) => { if (e.target === modalOverlay) closeModal(); };
+
+  document.getElementById("saveStore").onclick = () => {
+    const id = document.getElementById("editId").value;
+    const name = document.getElementById("storeName").value.trim();
+    const urlRaw = document.getElementById("storeUrl").value.trim();
+    const category = document.getElementById("storeCategory").value.trim() || "Uncategorized";
+
+    if (!name || !urlRaw) {
+      alert("Please fill in a store name and URL.");
+      return;
+    }
+
+    const url = normalizeUrl(urlRaw);
+
+    if (id) {
+      const store = stores.find(s => s.id === id);
+      store.name = name;
+      store.url = url;
+      store.category = category;
+      store.emoji = selectedEmoji;
+    } else {
+      stores.push({
+        id: crypto.randomUUID(),
+        name, url, category,
+        emoji: selectedEmoji,
+        fav: false,
+      });
+    }
+
+    saveStores(stores);
+    closeModal();
+    render();
+  };
+
+  searchInput.addEventListener("input", (e) => {
+    searchTerm = e.target.value;
+    renderGrid();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  render();
+</script>
+
+</body>
+</html>
